@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Threat Feed Dashboard
 
-## Getting Started
+A professional dashboard for visualizing email threats using Next.js, TypeScript, and shadcn/ui components.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Summary Cards**: Displays key metrics including emails scanned, threats detected, and quarantined items
+- **Threat Distribution Chart**: Visualizes the breakdown of threats by type using a bar chart
+- **Interactive Threat List**:
+  - Sorts threats by risk score (highest first)
+  - Color-coded badges for threat types (Phishing, Malware, Spam)
+  - Visual risk indicators with progress bars and severity labels
+  - Clickable rows that log threat IDs to the console
+- **Filtering**:
+  - Filter threats by type (All, Phishing, Malware, Spam)
+  - Search functionality to find specific threats by subject, sender, or type
+- **Responsive Design**: Works well on both desktop and mobile devices
+
+## Components Used
+
+- Card
+- Badge
+- Progress
+- Table
+- Button
+- Tabs
+- Input
+- Chart (Recharts)
+
+## Data Structure
+
+The dashboard expects data in the following format:
+
+```json
+{
+  "summary": {
+    "emails_scanned": number,
+    "threats_detected": number,
+    "quarantined_items": number
+  },
+  "threats": [
+    {
+      "id": string,
+      "timestamp": string,
+      "type": "Phishing" | "Malware" | "Spam",
+      "status": "Quarantined" | "Blocked",
+      "risk_score": number,
+      "details": {
+        "subject": string,
+        "sender": string
+      }
+    }
+  ]
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Development
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+The dashboard will be available at http://localhost:3000 (or the next available port).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Implementation Details
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Risk Visualization**:
+  - Risk scores are displayed with progress bars
+  - Severity levels (Low, Medium, High, Critical) are shown with color-coded badges
+- **Threat Type Visualization**:
+  - Each threat type has a distinct color for quick identification
+- **Time Formatting**:
+  - Relative timestamps (e.g., "2 hours ago") for recent threats
+  - Formatted dates for older threats
+- **Interactive Elements**:
+  - Filter tabs for quick threat type selection
+  - Search bar for finding specific threats
+  - Clickable table rows for threat details
 
-## Deploy on Vercel
+## Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The dashboard can be easily customized by modifying the `components/threat-feed.tsx` file:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Adjust color schemes by modifying the `THREAT_COLORS` constant
+- Change risk level thresholds in the `getRiskLevel` function
+- Modify the chart appearance in the BarChart component
+- Update the table columns or styling as needed
