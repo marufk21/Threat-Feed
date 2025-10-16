@@ -18,7 +18,13 @@ import {
   Legend,
   LabelList,
 } from "recharts";
-import { TrendingUp, BarChart3 } from "lucide-react";
+import {
+  TrendingUp,
+  BarChart3,
+  MailWarning,
+  Worm,
+  FileText,
+} from "lucide-react";
 import { Threat } from "@/types/mock-threat-data";
 
 // Define color mapping for threat types with gradients
@@ -131,6 +137,20 @@ export function ThreatChart({ threats }: ThreatChartProps) {
         </text>
       </g>
     );
+  };
+
+  // Get icon for threat type
+  const getThreatTypeIcon = (type: string) => {
+    switch (type) {
+      case "Phishing":
+        return <MailWarning className="h-4 w-4" />;
+      case "Malware":
+        return <Worm className="h-4 w-4" />;
+      case "Spam":
+        return <FileText className="h-4 w-4" />;
+      default:
+        return null;
+    }
   };
 
   // Calculate highest percentage for Y-axis max
@@ -254,14 +274,9 @@ export function ThreatChart({ threats }: ThreatChartProps) {
                 key={item.type}
                 className="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors cursor-pointer"
               >
-                <div
-                  className="w-3 h-3 rounded-full shadow-sm"
-                  style={{
-                    background: `linear-gradient(to bottom, ${
-                      THREAT_GRADIENTS[item.type].start
-                    }, ${THREAT_GRADIENTS[item.type].end})`,
-                  }}
-                />
+                <div className="flex items-center justify-center">
+                  {getThreatTypeIcon(item.type)}
+                </div>
                 <span className="text-sm font-semibold text-foreground">
                   {item.type}
                 </span>

@@ -69,7 +69,12 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
 
     if (diffInHours < 1) return `Just now`;
     if (diffInHours < 24) return `${diffInHours}h ago`;
-    return date.toLocaleDateString();
+    // Use a consistent locale to prevent hydration mismatches
+    return date.toLocaleDateString("en-US", {
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+    });
   };
 
   const getRiskLevel = (score: number) => {
@@ -195,6 +200,7 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
       });
     } else {
       // Default sorting by timestamp (most recent first)
+      // Use getTime() for consistent sorting that doesn't depend on locale
       result.sort(
         (a, b) =>
           new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()

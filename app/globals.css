@@ -3,11 +3,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Modern dual-theme color palette */
 @theme inline {
+  /* Core theme variables */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Component variables */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,75 +45,140 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* New frosted glass effect variables */
+  --backdrop-blur: blur(12px);
+  --backdrop-brightness: brightness(1.1);
+  --backdrop-contrast: contrast(1.1);
+  --backdrop-saturate: saturate(1.2);
+
+  /* Light mode frosted glass */
+  --glass-light: linear-gradient(
+    135deg,
+    oklch(98% 0.01 250 / 60%),
+    oklch(95% 0.005 270 / 70%)
+  );
+
+  /* Dark mode frosted glass */
+  --glass-dark: linear-gradient(
+    135deg,
+    oklch(25% 0.02 270 / 30%),
+    oklch(20% 0.01 250 / 40%)
+  );
 }
 
+/* Light Theme - Calming, warm, off-white background */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Primary colors - Professional blue with warm undertones */
+  --primary: oklch(65% 0.12 240); /* Soft professional blue */
+  --primary-foreground: oklch(98% 0.01 250); /* Light text for primary */
+
+  /* Secondary colors - Warm complementary tones */
+  --secondary: oklch(85% 0.08 60); /* Warm beige */
+  --secondary-foreground: oklch(20% 0.02 270); /* Dark text for secondary */
+
+  /* Accent colors - Vibrant but professional */
+  --accent: oklch(75% 0.15 180); /* Teal accent */
+  --accent-foreground: oklch(98% 0.01 250); /* Light text for accent */
+
+  /* Background - Calming, warm, off-white with subtle gradient */
+  --background: oklch(98% 0.01 90); /* Off-white with warm undertone */
+  --foreground: oklch(20% 0.02 270); /* Dark text */
+
+  /* Cards and popovers - Slightly darker than background for depth */
+  --card: oklch(96% 0.008 95); /* Subtle off-white */
+  --card-foreground: oklch(20% 0.02 270); /* Dark text */
+  --popover: oklch(97% 0.005 90); /* Light popover */
+  --popover-foreground: oklch(20% 0.02 270); /* Dark text */
+
+  /* Muted colors - For less important elements */
+  --muted: oklch(92% 0.01 90); /* Light gray */
+  --muted-foreground: oklch(50% 0.02 270); /* Medium gray text */
+
+  /* Destructive - For error states */
+  --destructive: oklch(65% 0.15 25); /* Warm red */
+  --destructive-foreground: oklch(98% 0.01 250); /* Light text */
+
+  /* Borders and inputs - Subtle but visible */
+  --border: oklch(90% 0.01 90); /* Light border */
+  --input: oklch(90% 0.01 90); /* Input border */
+  --ring: oklch(65% 0.12 240); /* Focus ring (primary color) */
+
+  /* Chart colors - Professional palette */
+  --chart-1: oklch(65% 0.12 240); /* Primary blue */
+  --chart-2: oklch(75% 0.15 180); /* Teal */
+  --chart-3: oklch(80% 0.1 120); /* Green */
+  --chart-4: oklch(75% 0.12 60); /* Yellow */
+  --chart-5: oklch(70% 0.15 300); /* Purple */
+
+  /* Sidebar colors */
+  --sidebar: oklch(97% 0.005 90); /* Light sidebar */
+  --sidebar-foreground: oklch(20% 0.02 270); /* Dark text */
+  --sidebar-primary: var(--primary); /* Sidebar primary */
+  --sidebar-primary-foreground: var(--primary-foreground); /* Light text */
+  --sidebar-accent: var(--accent); /* Sidebar accent */
+  --sidebar-accent-foreground: var(--accent-foreground); /* Light text */
+  --sidebar-border: var(--border); /* Sidebar border */
+  --sidebar-ring: var(--ring); /* Sidebar ring */
 }
 
+/* Dark Theme - Elegant, muted, deep navy or graphite background */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --radius: 0.625rem;
+
+  /* Primary colors - Muted blue for professional look */
+  --primary: oklch(75% 0.1 240); /* Softer blue for dark mode */
+  --primary-foreground: oklch(15% 0.01 250); /* Dark text for primary */
+
+  /* Secondary colors - Cool complementary tones */
+  --secondary: oklch(35% 0.05 250); /* Cool gray */
+  --secondary-foreground: oklch(95% 0.01 90); /* Light text for secondary */
+
+  /* Accent colors - Vibrant but muted */
+  --accent: oklch(70% 0.12 180); /* Muted teal */
+  --accent-foreground: oklch(15% 0.01 250); /* Dark text for accent */
+
+  /* Background - Elegant, muted, deep navy with subtle gradient */
+  --background: oklch(18% 0.02 250); /* Deep navy with slight blue */
+  --foreground: oklch(95% 0.01 90); /* Light text */
+
+  /* Cards and popovers - Slightly lighter than background for depth */
+  --card: oklch(22% 0.015 250); /* Slightly lighter navy */
+  --card-foreground: oklch(95% 0.01 90); /* Light text */
+  --popover: oklch(25% 0.01 250); /* Popover background */
+  --popover-foreground: oklch(95% 0.01 90); /* Light text */
+
+  /* Muted colors - For less important elements */
+  --muted: oklch(30% 0.01 250); /* Dark muted */
+  --muted-foreground: oklch(70% 0.02 250); /* Medium gray text */
+
+  /* Destructive - For error states */
+  --destructive: oklch(70% 0.12 25); /* Muted warm red */
+  --destructive-foreground: oklch(15% 0.01 250); /* Dark text */
+
+  /* Borders and inputs - Subtle but visible */
+  --border: oklch(28% 0.01 250); /* Dark border */
+  --input: oklch(28% 0.01 250); /* Input border */
+  --ring: oklch(75% 0.1 240); /* Focus ring (primary color) */
+
+  /* Chart colors - Muted professional palette */
+  --chart-1: oklch(75% 0.1 240); /* Muted blue */
+  --chart-2: oklch(70% 0.12 180); /* Muted teal */
+  --chart-3: oklch(72% 0.08 120); /* Muted green */
+  --chart-4: oklch(75% 0.1 60); /* Muted yellow */
+  --chart-5: oklch(68% 0.12 300); /* Muted purple */
+
+  /* Sidebar colors */
+  --sidebar: oklch(20% 0.015 250); /* Dark sidebar */
+  --sidebar-foreground: oklch(95% 0.01 90); /* Light text */
+  --sidebar-primary: var(--primary); /* Sidebar primary */
+  --sidebar-primary-foreground: var(--primary-foreground); /* Dark text */
+  --sidebar-accent: var(--accent); /* Sidebar accent */
+  --sidebar-accent-foreground: var(--accent-foreground); /* Dark text */
+  --sidebar-border: var(--border); /* Sidebar border */
+  --sidebar-ring: var(--ring); /* Sidebar ring */
 }
 
 @layer base {
@@ -118,5 +187,33 @@
   }
   body {
     @apply bg-background text-foreground;
+
+    /* Frosted glass effect for background */
+    background: var(--background);
+  }
+
+  /* Apply frosted glass effect to cards and popovers in both themes */
+  .glass-effect {
+    backdrop-filter: var(--backdrop-blur) var(--backdrop-brightness)
+      var(--backdrop-contrast) var(--backdrop-saturate);
+    -webkit-backdrop-filter: var(--backdrop-blur) var(--backdrop-brightness)
+      var(--backdrop-contrast) var(--backdrop-saturate);
+  }
+
+  /* Light theme glass effect */
+  .glass-light {
+    background: var(--glass-light);
+    border: 1px solid oklch(90% 0.01 90 / 30%);
+  }
+
+  /* Dark theme glass effect */
+  .dark .glass-dark {
+    background: var(--glass-dark);
+    border: 1px solid oklch(30% 0.01 250 / 20%);
+  }
+
+  /* Theme toggle button styling */
+  .theme-toggle-button {
+    @apply bg-muted text-foreground hover:bg-accent hover:text-accent-foreground;
   }
 }

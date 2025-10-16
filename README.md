@@ -15,6 +15,8 @@ A professional dashboard for visualizing email threats using Next.js, TypeScript
   - Filter threats by type (All, Phishing, Malware, Spam)
   - Search functionality to find specific threats by subject, sender, or type
 - **Responsive Design**: Works well on both desktop and mobile devices
+- **Dual Theme Support**: Modern light and dark themes with frosted glass effects
+- **Theme Toggle**: Switch between light and dark modes with the theme toggle button
 
 ## Components Used
 
@@ -26,6 +28,32 @@ A professional dashboard for visualizing email threats using Next.js, TypeScript
 - Tabs
 - Input
 - Chart (Recharts)
+
+## Color Palette
+
+This dashboard now features a modern dual-theme color palette with support for both light and dark modes:
+
+### Light Theme
+
+- Calming, warm off-white background (not pure white)
+- Professional blue primary color with warm complementary tones
+- Teal accents for visual interest
+- Subtle gradients for depth
+
+### Dark Theme
+
+- Elegant, muted deep navy background (not pure black)
+- Softer blue primary color for reduced eye strain
+- Cool gray secondary elements
+- Muted teal accents for highlights
+
+### Frosted Glass Effects
+
+- Both themes include subtle frosted glass effects for cards and containers
+- Implemented with CSS backdrop filters for modern aesthetics
+- Proper contrast maintained for accessibility
+
+For detailed information about the color system, see [COLOR_PALETTE.md](COLOR_PALETTE.md).
 
 ## Data Structure
 
@@ -82,6 +110,10 @@ The dashboard will be available at http://localhost:3000 (or the next available 
   - Filter tabs for quick threat type selection
   - Search bar for finding specific threats
   - Clickable table rows for threat details
+- **Theme Management**:
+  - Theme toggle button in the top right corner
+  - Automatic system preference detection
+  - Smooth transitions between themes
 
 ## Customization
 
@@ -91,3 +123,5 @@ The dashboard can be easily customized by modifying the `components/threat-feed.
 - Change risk level thresholds in the `getRiskLevel` function
 - Modify the chart appearance in the BarChart component
 - Update the table columns or styling as needed
+
+For detailed information about the color system, see [COLOR_PALETTE.md](COLOR_PALETTE.md).
