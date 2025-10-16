@@ -271,7 +271,7 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
           </Tabs>
 
           {/* Search Bar and Refresh Button Container - responsive alignment */}
-          <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">
+          <div className="flex items-center gap-2 flex-shrink-0 w-auto ml-1 sm:ml-0 sm:w-auto">
             <div className="relative group w-52 sm:w-64 flex-shrink-0">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors z-10" />
               <Input

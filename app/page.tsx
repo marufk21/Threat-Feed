@@ -10,7 +10,7 @@ export default function Home() {
   const threatData = data as MockThreatData;
 
   return (
-    <div className="container py-8 px-6">
+    <div className="max-w-screen-2xl mx-auto py-8 px-6 min-w-0">
       <div className="flex justify-between items-start">
         {/* Header Section */}
         <div className="mb-8 md:mb-12 text-center md:text-left">

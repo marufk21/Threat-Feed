@@ -7,15 +7,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-  import {
-    Mail,
-    Shield,
-    Archive,
-    TrendingUp,
-    AlertTriangle,
-    CheckCircle,
-    BarChart3,
-  } from "lucide-react";
+import {
+  Mail,
+  Shield,
+  Archive,
+  TrendingUp,
+  AlertTriangle,
+  CheckCircle,
+  BarChart3,
+} from "lucide-react";
 
 interface ThreatSummary {
   emails_scanned: number;
@@ -71,7 +71,6 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
 
   return (
     <div className="max-w-8xl mx-auto">
-      
       {/* Stats Cards Grid */}
       <div className="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {cards.map((card, index) => {

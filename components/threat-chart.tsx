@@ -160,9 +160,9 @@ export function ThreatChart({ threats }: ThreatChartProps) {
   return (
     <Card className="shadow-lg border-0 bg-gradient-to-br from-background to-muted/20">
       <CardHeader className="pb-3">
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-md">
+            <div className="p-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-md">
               <BarChart3 className="h-5 w-5 text-white" />
             </div>
             <div>
@@ -174,18 +174,18 @@ export function ThreatChart({ threats }: ThreatChartProps) {
               </CardDescription>
             </div>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border self-start">
             <TrendingUp className="h-4 w-4 text-primary" />
             <span className="text-sm font-semibold">{totalThreats} Total</span>
           </div>
         </div>
       </CardHeader>
       <CardContent className="pb-6">
-        <div className="h-80">
+        <div className="h-64 sm:h-72 md:h-80 lg:h-96">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
-              margin={{ top: 30, right: 30, left: 10, bottom: 5 }}
+              margin={{ top: 25, right: 10, left: 0, bottom: 5 }}
             >
               <defs>
                 {Object.entries(THREAT_GRADIENTS).map(([type, gradient]) => (
@@ -214,16 +214,17 @@ export function ThreatChart({ threats }: ThreatChartProps) {
               <XAxis
                 dataKey="type"
                 stroke="#888888"
-                fontSize={13}
+                fontSize={12}
                 fontWeight={600}
                 tickLine={false}
                 axisLine={{ stroke: "#e5e7eb", strokeWidth: 2 }}
                 tick={{ fill: "#6b7280" }}
+                tickMargin={10}
               />
 
               <YAxis
                 stroke="#888888"
-                fontSize={12}
+                fontSize={11}
                 fontWeight={500}
                 tickLine={false}
                 axisLine={{ stroke: "#e5e7eb", strokeWidth: 2 }}
@@ -234,6 +235,7 @@ export function ThreatChart({ threats }: ThreatChartProps) {
                   (_, i) => i * 10
                 )}
                 tick={{ fill: "#6b7280" }}
+                tickMargin={5}
                 label={{
                   value: "Percentage (%)",
                   angle: -90,
@@ -242,7 +244,7 @@ export function ThreatChart({ threats }: ThreatChartProps) {
                     textAnchor: "middle",
                     fill: "#6b7280",
                     fontWeight: 600,
-                    fontSize: 12,
+                    fontSize: 11,
                   },
                 }}
               />
@@ -260,7 +262,11 @@ export function ThreatChart({ threats }: ThreatChartProps) {
                     className="transition-opacity hover:opacity-80"
                   />
                 ))}
-                <LabelList dataKey="percentage" content={renderCustomLabel} />
+                <LabelList
+                  dataKey="displayLabel"
+                  position="top"
+                  style={{ fontSize: "12px", fontWeight: "600" }}
+                />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -268,24 +274,28 @@ export function ThreatChart({ threats }: ThreatChartProps) {
 
         {/* Legend Section */}
         <div className="mt-6 pt-4 border-t">
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="flex flex-wrap gap-3 justify-center">
             {chartData.map((item) => (
               <div
                 key={item.type}
-                className="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors cursor-pointer min-w-[110px] sm:min-w-[130px]"
               >
                 <div className="flex items-center justify-center">
                   {getThreatTypeIcon(item.type)}
                 </div>
-                <span className="text-sm font-semibold text-foreground">
-                  {item.type}
-                </span>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-background border">
-                  {item.count}
-                </span>
-                <span className="text-xs text-muted-foreground font-medium">
-                  ({item.percentage}%)
-                </span>
+                <div className="flex flex-col">
+                  <span className="text-sm font-semibold text-foreground">
+                    {item.type}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-background border">
+                      {item.count}
+                    </span>
+                    <span className="text-xs text-muted-foreground font-medium">
+                      ({item.percentage}%)
+                    </span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
