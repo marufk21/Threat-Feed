@@ -398,7 +398,7 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
                           {/* Enhanced Progress Bar */}
                           <div className="flex items-center gap-2">
                             <div className="flex-1 min-w-0">
-                              <div className="relative w-full h-2 bg-muted/70 rounded-full overflow-hidden shadow-inner">
+                              <div className="relative w-3/4 h-2 bg-muted/70 rounded-full overflow-hidden shadow-inner">
                                 <div
                                   className={`h-full ${getProgressColor(
                                     threat.risk_score
@@ -410,13 +410,6 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
                                 </div>
                               </div>
                             </div>
-                            <span
-                              className={`text-xs font-bold tabular-nums ${getRiskScoreTextColor(
-                                threat.risk_score
-                              )} min-w-[2rem] text-right`}
-                            >
-                              {threat.risk_score}
-                            </span>
                           </div>
                           <div className="flex justify-start">
                             <Badge
@@ -426,7 +419,8 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
                               )} font-semibold whitespace-nowrap px-2 py-0.5 border`}
                             >
                               {riskLevel.charAt(0).toUpperCase() +
-                                riskLevel.slice(1)}
+                                riskLevel.slice(1)}{" "}
+                              {threat.risk_score}%
                             </Badge>
                           </div>
                         </div>
