@@ -15,6 +15,8 @@ import {
   AlertTriangle,
   CheckCircle,
   BarChart3,
+  Lock,
+  Zap,
 } from "lucide-react";
 
 interface ThreatSummary {
@@ -44,6 +46,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
         "from-blue-50 to-cyan-50 dark:from-blue-900/30 dark:to-cyan-900/30",
       iconBg: "bg-blue-100 dark:bg-blue-900/50",
       iconColor: "text-blue-600 dark:text-blue-300",
+      status: "active",
     },
     {
       title: "Threats Detected",
@@ -55,6 +58,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
         "from-red-50 to-orange-50 dark:from-red-900/30 dark:to-orange-900/30",
       iconBg: "bg-red-100 dark:bg-red-900/50",
       iconColor: "text-red-600 dark:text-red-300",
+      status: "warning",
     },
     {
       title: "Quarantined Items",
@@ -66,6 +70,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
         "from-emerald-50 to-teal-50 dark:from-emerald-900/30 dark:to-teal-900/30",
       iconBg: "bg-emerald-100 dark:bg-emerald-900/50",
       iconColor: "text-emerald-600 dark:text-emerald-300",
+      status: "secure",
     },
   ];
 
@@ -78,7 +83,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
           return (
             <Card
               key={index}
-              className="group relative overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-card"
+              className="group relative overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-white dark:bg-card glass-effect"
             >
               {/* Animated gradient background */}
               <div
@@ -88,17 +93,32 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
               <CardHeader className="relative pb-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
-                    <CardDescription className="text-slate-600 font-medium mb-2 dark:text-slate-300">
+                    <CardDescription className="text-slate-600 font-medium mb-2 dark:text-slate-300 flex items-center gap-2">
                       {card.title}
+                      {card.status === "active" && (
+                        <div className="w-2 h-2 rounded-full bg-blue-500 pulse-green"></div>
+                      )}
+                      {card.status === "warning" && (
+                        <div className="w-2 h-2 rounded-full bg-yellow-500 pulse-green"></div>
+                      )}
+                      {card.status === "secure" && (
+                        <div className="w-2 h-2 rounded-full bg-green-500 pulse-green"></div>
+                      )}
                     </CardDescription>
                     <CardTitle className="text-4xl md:text-5xl font-bold bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300 dark:from-slate-100 dark:to-slate-300">
                       {card.value}
                     </CardTitle>
                   </div>
                   <div
-                    className={`${card.iconBg} p-3 rounded-xl group-hover:scale-110 transition-transform duration-300`}
+                    className={`${card.iconBg} p-3 rounded-xl group-hover:scale-110 transition-transform duration-300 relative`}
                   >
                     <Icon className={`w-6 h-6 ${card.iconColor}`} />
+                    {card.status === "secure" && (
+                      <Lock className="w-3 h-3 text-green-500 absolute -top-1 -right-1" />
+                    )}
+                    {card.status === "active" && (
+                      <Zap className="w-3 h-3 text-blue-500 absolute -top-1 -right-1" />
+                    )}
                   </div>
                 </div>
               </CardHeader>

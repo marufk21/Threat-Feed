@@ -34,6 +34,8 @@ import {
   Worm,
   FileText,
   X,
+  Lock,
+  Zap,
 } from "lucide-react";
 import { Threat } from "@/types/mock-threat-data";
 
@@ -224,14 +226,27 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
   };
 
   return (
-    <Card className="shadow-lg border-0 bg-gradient-to-br from-background via-background to-muted/10">
+    <Card className="shadow-lg border-0 bg-gradient-to-br from-background via-background to-muted/10 glass-effect">
       <CardHeader className="pb-4 space-y-4">
+        {/* Security Header */}
+        <div className="flex items-center gap-2 mb-2">
+          <Shield className="w-5 h-5 text-primary" />
+          <CardTitle className="text-lg">Threat Intelligence Feed</CardTitle>
+          <div className="ml-auto flex items-center gap-2">
+            <div className="flex items-center gap-1 text-xs text-green-500">
+              <Lock className="w-3 h-3" />
+              <span>SECURE</span>
+            </div>
+            <div className="w-2 h-2 rounded-full bg-green-500 pulse-green"></div>
+          </div>
+        </div>
+
         {/* Responsive layout for Filter Tabs and Search Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           {/* Enhanced Filter Tabs - responsive width */}
           <Tabs
             defaultValue="all"
-            onValueChange={(value) =>
+            onValueChange={(value: string) =>
               setFilter(value as "all" | Threat["type"])
             }
             className="w-full sm:flex-1"
@@ -353,7 +368,7 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {processedThreats.map((threat, index) => {
+                {processedThreats.map((threat: Threat, index: number) => {
                   const riskLevel = getRiskLevel(threat.risk_score);
                   return (
                     <TableRow
@@ -452,7 +467,7 @@ export function ThreatTable({ threats: allThreats }: ThreatTableProps) {
         )}
       </CardContent>
 
-      <style jsx>{`
+      <style>{`
         @keyframes shimmer {
           0% {
             transform: translateX(-100%);
